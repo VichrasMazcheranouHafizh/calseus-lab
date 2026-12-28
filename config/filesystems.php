@@ -30,7 +30,16 @@ return [
 
     'disks' => [
 
-        'local' => [
+        'local' => env('PRIVATE_STORAGE_DRIVER', 'local') === 'vercel-blob' ? [
+            'driver' => 'vercel-blob',
+            'token' => env('BLOB_READ_WRITE_TOKEN'),
+            'store_id' => env('BLOB_STORE_ID'),
+            'api_url' => env('VERCEL_BLOB_API_URL', 'https://vercel.com/api/blob'),
+            'cache_control_max_age' => 60,
+            'root' => '',
+            'throw' => false,
+            'report' => false,
+        ] : [
             'driver' => 'local',
             'root' => storage_path('app/private'),
             'serve' => false,

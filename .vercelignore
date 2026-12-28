@@ -1,0 +1,31 @@
+# Rahasia dan berkas lokal tidak boleh ikut terunggah ke Vercel.
+/.env
+/.env.*
+/.git
+/.github
+/.vercel
+/.idea
+/.vscode
+
+# Dependency dipasang ulang oleh runtime PHP saat build.
+/vendor
+/node_modules
+
+# Tidak diperlukan saat runtime serverless.
+/tests
+/docs
+/phpunit.xml
+/.phpunit.cache
+/README.md
+/database/*.sqlite
+/database/*.sqlite-*
+
+# Berkas runtime lokal (di Vercel memakai /tmp, database, dan Vercel Blob).
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/pail/*
+/storage/app/private/*
+/storage/app/public/*
+/public/hot

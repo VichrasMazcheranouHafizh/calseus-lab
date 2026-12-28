@@ -1,0 +1,72 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["sin1"],
+  "builds": [
+    {
+      "src": "/api/index.php",
+      "use": "vercel-php@0.9.0"
+    },
+    {
+      "src": "/public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/build/assets/(.*)",
+      "dest": "/public/build/assets/$1"
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "/public/images/$1"
+    },
+    {
+      "src": "/favicon.(.*)",
+      "dest": "/public/favicon.$1"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "dest": "/public/apple-touch-icon.png"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/public/robots.txt"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ],
+  "env": {
+    "APP_NAME": "Calseus Lab",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_TIMEZONE": "Asia/Jakarta",
+    "APP_LOCALE": "id",
+    "APP_FALLBACK_LOCALE": "id",
+    "APP_FAKER_LOCALE": "id_ID",
+    "APP_CONFIG_CACHE": "/tmp/config.php",
+    "APP_EVENTS_CACHE": "/tmp/events.php",
+    "APP_PACKAGES_CACHE": "/tmp/packages.php",
+    "APP_ROUTES_CACHE": "/tmp/routes.php",
+    "APP_SERVICES_CACHE": "/tmp/services.php",
+    "VIEW_COMPILED_PATH": "/tmp",
+    "LOG_CHANNEL": "stderr",
+    "LOG_LEVEL": "warning",
+    "LOG_DEPRECATIONS_CHANNEL": "null",
+    "CACHE_STORE": "database",
+    "SESSION_DRIVER": "database",
+    "SESSION_SECURE_COOKIE": "true",
+    "SESSION_ENCRYPT": "false",
+    "QUEUE_CONNECTION": "sync",
+    "BROADCAST_CONNECTION": "log",
+    "FILESYSTEM_DISK": "local",
+    "PRIVATE_STORAGE_DRIVER": "vercel-blob",
+    "DOMPDF_FONT_DIR": "/tmp/dompdf",
+    "DOMPDF_FONT_CACHE": "/tmp/dompdf",
+    "DOMPDF_TEMP_DIR": "/tmp",
+    "SEED_DEMO_DATA": "false",
+    "MAIL_MAILER": "log"
+  }
+}
