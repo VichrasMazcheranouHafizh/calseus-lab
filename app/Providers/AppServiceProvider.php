@@ -24,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Local Vercel emulators redact sensitive values as [SENSITIVE].
+        // Never use that placeholder as Laravel's encryption key.
+        if (app()->environment('production') && env('VERCEL') && env('APP_KEY') === '[SENSITIVE]') {
+            config(['app.key' => 'base64:'.base64_encode(random_bytes(32))]);
+        }
+
         Storage::extend('vercel-blob', function ($app, array $config): FilesystemAdapter {
             $adapter = new VercelBlobAdapter(
                 token: (string) ($config['token'] ?? ''),

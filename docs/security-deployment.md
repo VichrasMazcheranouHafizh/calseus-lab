@@ -20,6 +20,18 @@
 7. Jalankan `php artisan test`, `npm run build`, dan smoke test login serta seluruh role di staging.
 8. Isi saldo awal dari sumber pembukuan yang sudah direkonsiliasi; jangan gunakan target proposal sebagai transaksi.
 
+## Deploy ke Vercel
+
+Repository ini menyediakan `vercel.json` dan entry point `api/index.php` untuk Laravel pada runtime `vercel-php`. Build frontend `public/build` ikut disimpan di Git agar route static Vercel dapat menyajikan asset Vite.
+
+1. Hubungkan repository ke project Vercel `calseus-lab` dan pilih region `sin1`.
+2. Siapkan PostgreSQL eksternal (Neon didukung) dan Vercel Blob **private** store. Atur `APP_KEY`, `APP_URL`, `DB_CONNECTION=pgsql`, `DB_URL`, `DB_PORT=5432`, `DB_SSLMODE=require`, `BLOB_READ_WRITE_TOKEN`, dan `PRIVATE_STORAGE_DRIVER=vercel-blob` sebagai environment variables Production di Vercel. Tandai URL database, APP_KEY, dan token Blob sebagai secret.
+3. Runtime hanya boleh menulis ke `/tmp`; konfigurasi cache/view dan Dompdf pada `vercel.json` menunjuk ke sana. Session dan cache memakai database.
+4. Dari lingkungan terkontrol dengan ekstensi `pdo_pgsql`, jalankan `php artisan migrate --force` dan `php artisan db:seed --force`. Jangan jalankan demo seeder di produksi. Buat akun pertama dengan `php artisan calseus:create-owner`.
+5. Deploy dan cek `/`, `/services`, `/login`, `/up`, serta file di `/build/assets` dan `/images`. Jangan unggah `.env`, file database lokal, log, atau upload pelanggan.
+
+Vercel membatasi body request function sekitar 4.5 MB; batas upload pada runtime dikonfigurasi 4 MB. Untuk file yang lebih besar, gunakan direct upload ke Blob dengan desain otorisasi yang sesuai, bukan menaikkan batas PHP saja.
+
 ## Secret dan file
 
 Jangan commit `.env`, kredensial, database lokal, log, file upload, atau backup. Rotasi kredensial yang pernah terekspos. Gunakan antivirus/validasi MIME pada gateway upload dan batasi ukuran request di reverse proxy.
