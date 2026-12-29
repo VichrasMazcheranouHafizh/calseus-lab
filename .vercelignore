@@ -11,6 +11,9 @@
 /vendor
 /node_modules
 
+# Cache lokal berisi provider package dev yang tidak terpasang di Vercel.
+/bootstrap/cache/*.php
+
 # Tidak diperlukan saat runtime serverless.
 /tests
 /docs

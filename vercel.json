@@ -46,6 +46,8 @@
     "APP_LOCALE": "id",
     "APP_FALLBACK_LOCALE": "id",
     "APP_FAKER_LOCALE": "id_ID",
+    "APP_PACKAGES_CACHE": "/tmp/packages.php",
+    "APP_SERVICES_CACHE": "/tmp/services.php",
     "VIEW_COMPILED_PATH": "/tmp",
     "LOG_CHANNEL": "stderr",
     "LOG_LEVEL": "warning",
