@@ -3,6 +3,13 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+// Neon memerlukan endpoint ID (label pertama hostname) lewat opsi DSN
+// `options=endpoint=...` bila libpq tidak mengirim SNI (runtime Vercel).
+$pgsqlHost = env('DB_HOST', '127.0.0.1');
+$pgsqlDsnOptions = is_string($pgsqlHost) && str_contains($pgsqlHost, '.neon.tech')
+    ? 'endpoint='.explode('.', $pgsqlHost)[0]
+    : null;
+
 return [
 
     /*
@@ -97,6 +104,7 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'dsn_options' => $pgsqlDsnOptions,
         ],
 
         'sqlsrv' => [
