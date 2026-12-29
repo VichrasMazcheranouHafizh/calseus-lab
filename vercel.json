@@ -14,6 +14,32 @@
   ],
   "routes": [
     {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "calseuslab.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://calseus-lab.vercel.app/"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "calseuslab-vchrs.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://calseus-lab.vercel.app/"
+      }
+    },
+    {
       "src": "/build/assets/(.*)",
       "dest": "/public/build/assets/$1"
     },
